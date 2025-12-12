@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  music-recommender:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./dataset:/app/dataset
+      - ./logs:/app/logs
+    environment:
+      - SPARK_LOCAL_IP=127.0.0.1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - music-network
+
+networks:
+  music-network:
+    driver: bridge
